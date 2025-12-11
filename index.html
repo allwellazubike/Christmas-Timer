@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Countdown</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+        }
+
+        .font-serif-display { font-family: 'Playfair Display', serif; }
+        .font-sans-clean { font-family: 'Lato', sans-serif; }
+
+        /* Christmas background */
+        .bg-noir {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('./christmas-tree.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* gold text gradient */
+        .text-gold-gradient {
+            background: linear-gradient(to bottom, #F3E5AB, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* minimalist glass card */
+        .glass-minimal {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .glass-minimal:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* thin divider */
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+
+        /* Animation */
+        @keyframes subtleFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade {
+            animation: subtleFade 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-noir min-h-screen text-slate-200 overflow-hidden relative selection:bg-yellow-900 selection:text-white">
+
+    <!-- Canvas for Particle Effect -->
+    <canvas id="particleCanvas" class="absolute top-0 left-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-6">
+        
+        <!-- content wrapper -->
+        <div class="w-full max-w-6xl mx-auto flex flex-col items-center">
+            
+            <!-- Elegant Header -->
+            <div class="text-center mb-16 space-y-4 animate-fade">
+                <p class="font-sans-clean text-sm uppercase tracking-[0.3em] text-slate-400">The Season of Giving</p>
+                <h1 class="font-serif-display text-5xl md:text-7xl lg:text-8xl text-white font-light tracking-wide">
+                    Christmas <span class="italic text-gold-gradient">Countdown</span>
+                </h1>
+                <div class="divider-line w-32 mx-auto mt-6"></div>
+            </div>
+
+            <!-- Timer Grid -->
+            <div id="countdown" class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-4xl animate-fade delay-200">
+                
+                <!-- Days -->
+                <div class="glass-minimal rounded-sm shadow-2xl p-8 flex flex-col items-center justify-center group">
+                    <span id="days" class="font-serif-display text-6xl md:text-7xl text-white font-normal tabular-nums leading-none">00</span>
+                    <span class="font-sans-clean text-xs uppercase tracking-[0.2em] text-slate-400 mt-4 group-hover:text-[#D4AF37] transition-colors duration-300">Days</span>
+                </div>
+
+                <!-- Hours -->
+                <div class="glass-minimal rounded-sm p-8 flex flex-col items-center justify-center group">
+                    <span id="hours" class="font-serif-display text-6xl md:text-7xl text-white font-normal tabular-nums leading-none">00</span>
+                    <span class="font-sans-clean text-xs uppercase tracking-[0.2em] text-slate-400 mt-4 group-hover:text-[#D4AF37] transition-colors duration-300">Hours</span>
+                </div>
+
+                <!-- Minutes -->
+                <div class="glass-minimal rounded-sm p-8 flex flex-col items-center justify-center group">
+                    <span id="minutes" class="font-serif-display text-6xl md:text-7xl text-white font-normal tabular-nums leading-none">00</span>
+                    <span class="font-sans-clean text-xs uppercase tracking-[0.2em] text-slate-400 mt-4 group-hover:text-[#D4AF37] transition-colors duration-300">Minutes</span>
+                </div>
+
+                <!-- Seconds -->
+                <div class="glass-minimal rounded-sm p-8 flex flex-col items-center justify-center group border-l-0 md:border-l border-white/5">
+                    <span id="seconds" class="font-serif-display text-6xl md:text-7xl text-gold-gradient font-normal tabular-nums leading-none">00</span>
+                    <span class="font-sans-clean text-xs uppercase tracking-[0.2em] text-[#D4AF37] mt-4 opacity-80">Seconds</span>
+                </div>
+
+            </div>
+            
+            <!-- Christmas Message -->
+            <div id="christmas-message" class="hidden text-center py-12 animate-fade">
+                <h2 class="font-serif-display text-6xl md:text-8xl text-gold-gradient italic">Merry Christmas</h2>
+                <p class="font-sans-clean text-xl text-slate-300 mt-6 tracking-wide font-light">May your days be merry and bright.</p>
+            </div>
+
+            <!-- Footer -->
+            <footer class="absolute bottom-6 w-full text-center animate-fade delay-300">
+                <p class="font-sans-clean text-xs text-slate-600 tracking-widest uppercase">&copy; <span id="year"></span> Holiday Collection</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        /**
+         * ELEGANT PARTICLE SYSTEM
+         * Replaces "Snow" with "Stardust/Embers"
+         */
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        
+        class Particle {
+            constructor() {
+                this.reset(true);
+            }
+            
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : height + 10;
+                this.size = Math.random() * 1.5; // Smaller, more refined
+                this.speed = Math.random() * 0.5 + 0.1; // Slower, floating up
+                this.opacity = Math.random() * 0.5;
+                this.fadeSpeed = Math.random() * 0.002;
+            }
+            
+            update() {
+                this.y -= this.speed; // Float upwards
+                this.opacity -= this.fadeSpeed;
+                
+                if (this.y < -10 || this.opacity <= 0) {
+                    this.reset();
+                    this.y = height + 10;
+                    this.opacity = Math.random() * 0.5;
+                }
+            }
+            
+            draw() {
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`; // Gold tint
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function initParticles() {
+            resize();
+            const count = window.innerWidth < 600 ? 40 : 100; // Minimalist count
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+            animateParticles();
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        
+        window.addEventListener('resize', () => {
+            resize();
+            initParticles();
+        });
+        
+        initParticles();
+
+        /**
+         * LOGIC
+         */
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            
+            let christmasDate = new Date(currentYear, 11, 25); 
+            
+            if (now.getTime() > christmasDate.getTime() && now.getDate() !== 25) {
+                christmasDate = new Date(currentYear + 1, 11, 25);
+            }
+
+            const diff = christmasDate - now;
+
+            if (now.getMonth() === 11 && now.getDate() === 25) {
+                document.getElementById('countdown').classList.add('hidden');
+                document.getElementById('christmas-message').classList.remove('hidden');
+                return;
+            } else {
+                document.getElementById('countdown').classList.remove('hidden');
+                document.getElementById('christmas-message').classList.add('hidden');
+            }
+
+            const d = Math.floor(diff / 1000 / 60 / 60 / 24);
+            const h = Math.floor(diff / 1000 / 60 / 60) % 24;
+            const m = Math.floor(diff / 1000 / 60) % 60;
+            const s = Math.floor(diff / 1000) % 60;
+
+            updateElement('days', d < 10 ? '0' + d : d);
+            updateElement('hours', h < 10 ? '0' + h : h);
+            updateElement('minutes', m < 10 ? '0' + m : m);
+            updateElement('seconds', s < 10 ? '0' + s : s);
+        }
+
+        function updateElement(id, value) {
+            const el = document.getElementById(id);
+            if (el.textContent != value) {
+                el.textContent = value;
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); 
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Countdown</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+
+        .bg-noir {
+            /* 1. We use linear-gradient with black (rgba(0,0,0,0.7)) to add a dark tint overlay.
+               2. We set the image to cover the whole screen and stay fixed when scrolling.
+            */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('./christmas-tree.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="bg-noir min-h-screen text-white flex flex-col items-center justify-center">
+
+    <section class="flex flex-col items-center text-center space-y-10">
+        <div class="space-y-2">
+            <h1 class="text-5xl font-bold tracking-widest text-red-500">XMAS TIMER</h1>
+            <p class="text-blue-200 text-lg">Countdown to Christmas 2025</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+            
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 flex flex-col justify-center items-center h-32 w-32 rounded-xl shadow-lg">
+                <h2 id="days" class="text-4xl font-bold">00</h2>
+                <p class="text-xs uppercase tracking-widest text-gray-400 mt-2">Days</p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 flex flex-col justify-center items-center h-32 w-32 rounded-xl shadow-lg">
+                <h2 id="hours" class="text-4xl font-bold">00</h2>
+                <p class="text-xs uppercase tracking-widest text-gray-400 mt-2">Hours</p>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 flex flex-col justify-center items-center h-32 w-32 rounded-xl shadow-lg">
+                <h2 id="minutes" class="text-4xl font-bold">00</h2>
+                <p class="text-xs uppercase tracking-widest text-gray-400 mt-2">Minutes</p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 flex flex-col justify-center items-center h-32 w-32 rounded-xl shadow-lg">
+                <h2 id="seconds" class="text-4xl font-bold text-red-400">00</h2>
+                <p class="text-xs uppercase tracking-widest text-gray-400 mt-2">Seconds</p>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        // set the date counting down to
+        const xmasDate = new Date("Dec 25, 2025 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const gap = xmasDate - now;
+
+            // time calculations for days, hours, minutes and seconds
+            const second = 1000;
+            const minute = second * 60;
+            const hour = minute * 60;
+            const day = hour * 24;
+
+            const d = Math.floor(gap / day);
+            const h = Math.floor((gap % day) / hour);
+            const m = Math.floor((gap % hour) / minute);
+            const s = Math.floor((gap % minute) / second);
+
+            // Update DOM and add leading zeros if needed
+            daysEl.innerText = d < 10 ? "0" + d : d;
+            hoursEl.innerText = h < 10 ? "0" + h : h;
+            minutesEl.innerText = m < 10 ? "0" + m : m;
+            secondsEl.innerText = s < 10 ? "0" + s : s;
+        }
+
+        // Run function every second
+        setInterval(updateCountdown, 1000);
+        
+        // Run immediately so we don't wait 1 second for load
+        updateCountdown();
+    </script>
+</body>
+</html>
